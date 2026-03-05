@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乡村振兴文化墙 · 20组提示词生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #c0b28a;
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', 'SimHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .generator-card {
+            max-width: 1400px;
+            width: 100%;
+            background: #fdf8ed;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(100, 80, 50, 0.25);
+            overflow: hidden;
+            border: 1px solid #d6c29d;
+        }
+
+        .header {
+            background: #8a7b5c;
+            padding: 32px 40px;
+            color: #ffffff;
+            border-bottom: 4px solid #f3d9b1;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #f5e9d2;
+            font-weight: 300;
+            border-left: 3px solid #f3d9b1;
+            padding-left: 20px;
+        }
+
+        .main {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .input-section {
+            flex: 1.2;
+            min-width: 380px;
+            background: #ffffff;
+            padding: 45px 40px;
+            border-right: 1px solid #e0d5bc;
+        }
+
+        .input-section h2 {
+            font-size: 26px;
+            font-weight: 500;
+            color: #6b5e45;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f3d9b1;
+            padding-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            color: #7a6b4f;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 16px 22px;
+            font-size: 16px;
+            background: #fefcf5;
+            border: 1px solid #d6c29d;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-family: inherit;
+            color: #5a4f3a;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            border-color: #b8a177;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 161, 119, 0.15);
+        }
+
+        .input-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            background: #8a7b5c;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 20px;
+            border-bottom: 3px solid #f3d9b1;
+        }
+
+        .generate-btn:hover {
+            background: #6f6246;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(120, 100, 70, 0.2);
+        }
+
+        .output-section {
+            flex: 2;
+            background: #fdf8ed;
+            padding: 45px 40px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .output-header h2 {
+            font-size: 26px;
+            font-weight: 500;
+            color: #6b5e45;
+        }
+
+        .badge {
+            background: #e0d5bc;
+            color: #6b5e45;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .prompts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .prompt-item {
+            background: #ffffff;
+            border: 1px solid #e0d5bc;
+            border-radius: 16px;
+            padding: 25px 30px;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .prompt-item:hover {
+            border-color: #b8a177;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.02);
+        }
+
+        .prompt-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: #a08d68;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .prompt-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #5e533e;
+            margin-bottom: 15px;
+            padding-right: 110px;
+        }
+
+        .copy-btn {
+            background: #e0d5bc;
+            color: #6b5e45;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 22px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #b8a177;
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+        }
+
+        .copy-btn:hover {
+            background: #b8a177;
+            color: #ffffff;
+            border-color: #9a865f;
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+            color: white;
+            border-color: #388e3c;
+        }
+
+        .footer-note {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #a08d68;
+            text-align: right;
+            border-top: 1px dashed #d6c29d;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-card">
+        <div class="header">
+            <h1>🌾 乡村振兴文化墙 · 提示词生成器</h1>
+            <p>接地气 · 简约大气 · 符合乡村风貌 · 20组正立面效果图提示词</p>
+        </div>
+
+        <div class="main">
+            <div class="input-section">
+                <h2>输入乡村信息</h2>
+                
+                <div class="input-group">
+                    <label>空间类型</label>
+                    <input type="text" id="spaceType" value="村委会文化广场" placeholder="例：村委会文化广场 / 乡村文化长廊">
+                </div>
+
+                <div class="input-group">
+                    <label>文化墙主题</label>
+                    <input type="text" id="theme" value="乡村振兴 · 美丽家园" placeholder="例：乡村振兴 · 美丽家园">
+                </div>
+
+                <div class="input-group">
+                    <label>内文核心词 (乡村理念、板块名称等)</label>
+                    <textarea id="content" rows="4">产业兴旺 · 生态宜居 · 乡风文明 · 治理有效 · 生活富裕 · 留住乡愁</textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>风格倾向</label>
+                    <select id="styleSelect">
+                        <option value="田园乡土" selected>田园乡土 · 自然质朴</option>
+                        <option value="现代乡村">现代乡村 · 简洁明快</option>
+                        <option value="文化古韵">文化古韵 · 传统底蕴</option>
+                        <option value="活力新貌">活力新貌 · 朝气蓬勃</option>
+                    </select>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">生成 20 组乡村振兴提示词</button>
+            </div>
+
+            <div class="output-section" id="outputSection">
+                <div class="output-header">
+                    <h2>20组正立面提示词</h2>
+                    <span class="badge" id="countDisplay">0 / 20</span>
+                </div>
+                <div class="prompts-grid" id="promptsList">
+                    <div class="prompt-item" style="background: #f8f1e0; text-align: center; padding: 50px;">
+                        <div class="prompt-number">点击生成按钮</div>
+                        <div class="prompt-text" style="color: #a08d68;">将显示20组乡村振兴文化墙AI提示词</div>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    ⚡ 每组均为完整描述 · 可直接用于即梦AI / MidJourney · 正面完全展示
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const spaceTypeInput = document.getElementById('spaceType');
+            const themeInput = document.getElementById('theme');
+            const contentInput = document.getElementById('content');
+            const styleSelect = document.getElementById('styleSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const promptsListDiv = document.getElementById('promptsList');
+            const countDisplay = document.getElementById('countDisplay');
+
+            function setLoading() {
+                promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f8f1e0; text-align: center; padding: 50px;"><div class="prompt-number">⏳</div><div class="prompt-text" style="color: #a08d68;">正在生成20组乡村振兴风格提示词，请稍候...</div></div>`;
+                countDisplay.innerText = '0 / 20';
+            }
+
+            function setupCopyButtons() {
+                document.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', function(e) {
+                        const promptText = this.getAttribute('data-prompt');
+                        navigator.clipboard.writeText(promptText).then(() => {
+                            const originalText = this.innerHTML;
+                            this.innerHTML = '✓ 已复制';
+                            this.classList.add('copied');
+                            
+                            setTimeout(() => {
+                                this.innerHTML = originalText;
+                                this.classList.remove('copied');
+                            }, 2000);
+                        }).catch(() => {
+                            alert('复制失败');
+                        });
+                    });
+                });
+            }
+
+            function generatePrompts(spaceType, theme, content, style) {
+                const words = content.split(/[·,，\s\n]+/).filter(w => w.trim().length > 0);
+                const wordList = words.length > 0 ? words.join(' · ') : '产业兴旺 · 生态宜居 · 乡风文明 · 治理有效 · 生活富裕 · 留住乡愁';
+                
+                const prompts = [];
+                
+                // 乡村振兴风格材质与元素库
+                const materialSets = {
+                    '田园乡土': ['仿夯土墙涂料', '原木色木饰面', '竹编纹理板', '文化石贴面', '生态稻草漆'],
+                    '现代乡村': ['白色外墙涂料', '浅灰色质感漆', '仿木纹生态板', '米黄色真石漆', '浅褐色文化石'],
+                    '文化古韵': ['仿古青砖贴片', '深色木格栅', '灰色瓦片装饰', '仿石刻浮雕板', '深褐色防腐木'],
+                    '活力新貌': ['暖黄色真石漆', '橙色跳色板', '浅蓝色金属板', '彩色生态木', '明快涂料']
+                };
+                
+                const elementSets = {
+                    '田园乡土': ['麦穗图案浮雕', '农具造型装饰', '家畜剪影', '梯田图案', '乡土生活壁画'],
+                    '现代乡村': ['民居剪影', '整洁村落图案', '新农人形象', '现代农耕图标', '乡村新貌照片'],
+                    '文化古韵': ['传统窗棂纹样', '书法诗句雕刻', '山水画意境', '古建筑屋檐', '民俗文化图案'],
+                    '活力新貌': ['朝阳图案', '飞翔的鸟', '丰收喜悦人物', '彩色花田', '欢庆舞蹈剪影']
+                };
+                
+                const colorSets = {
+                    '田园乡土': ['土黄色', '赭石色', '麦秸色', '深木色', '草绿色'],
+                    '现代乡村': ['米白', '浅灰', '原木色', '暖灰', '砖红点缀'],
+                    '文化古韵': ['青灰色', '深褐色', '赭红色', '墨色', '陶土色'],
+                    '活力新貌': ['暖黄', '橙色', '天蓝', '草绿', '砖红']
+                };
+
+                const villageFeatures = [
+                    '设置村规民约展示区',
+                    '配置乡贤榜荣誉墙',
+                    '嵌入村史沿革板块',
+                    '预留文明户风采展示',
+                    '设计乡村振兴规划图',
+                    '配备惠农政策宣传栏',
+                    '设置民俗活动剪影区',
+                    '融入传统农具展示',
+                    '设计村民笑脸墙',
+                    '配置乡村产业介绍'
+                ];
+
+                for (let i = 0; i < 20; i++) {
+                    const material = materialSets[style] ? materialSets[style][i % materialSets[style].length] : '仿夯土墙涂料';
+                    const element = elementSets[style] ? elementSets[style][i % elementSets[style].length] : '麦穗图案浮雕';
+                    const color = colorSets[style] ? colorSets[style][i % colorSets[style].length] : '土黄色';
+                    const feature = villageFeatures[i % villageFeatures.length];
+                    
+                    let layout = '';
+                    if (i % 4 === 0) layout = '采用上下分区布局，上方主题标题，下方分为三个乡村板块';
+                    else if (i % 4 === 1) layout = '采用左中右三列布局，左侧村史文化，中部核心标语，右侧产业介绍';
+                    else if (i % 4 === 2) layout = '采用中心聚焦布局，中央乡村振兴标识，四周辐射各板块';
+                    else layout = '采用模块化网格布局，各板块清晰分明，融入乡村元素';
+                    
+                    let prompt = `在${spaceType}，一面方正垂直的${material}文化墙，主题“${theme}”以${color}立体字突出，墙面点缀${element}元素，核心词“${wordList}”以清晰端庄字体排列，${layout}，${feature}，融入乡土气息装饰，灯光温暖柔和，整体接地气、简约大气、符合乡村风貌，可施工落地，文化墙正面完全展示。`;
+                    
+                    prompts.push(prompt);
+                }
+                
+                return prompts;
+            }
+
+            function renderPrompts(prompts) {
+                if (!prompts || prompts.length === 0) {
+                    promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f8f1e0; text-align: center; padding: 50px;"><div class="prompt-number">⚠️</div><div class="prompt-text" style="color: #a08d68;">生成失败，请重试</div></div>`;
+                    countDisplay.innerText = '0 / 20';
+                    return;
+                }
+
+                let html = '';
+                prompts.forEach((prompt, idx) => {
+                    const escapedPrompt = prompt.replace(/"/g, '&quot;');
+                    html += `
+                        <div class="prompt-item">
+                            <div class="prompt-number">第 ${idx+1} 组 · 正立面完全展示</div>
+                            <div class="prompt-text">${prompt}</div>
+                            <button class="copy-btn" data-prompt="${escapedPrompt}">📋 复制</button>
+                        </div>
+                    `;
+                });
+                
+                promptsListDiv.innerHTML = html;
+                countDisplay.innerText = `${prompts.length} / 20`;
+                setupCopyButtons();
+            }
+
+            function handleGenerate() {
+                const spaceType = spaceTypeInput.value.trim() || '村委会文化广场';
+                const theme = themeInput.value.trim() || '乡村振兴 · 美丽家园';
+                const content = contentInput.value.trim() || '产业兴旺 · 生态宜居 · 乡风文明 · 治理有效 · 生活富裕 · 留住乡愁';
+                const style = styleSelect.value;
+                
+                setLoading();
+                
+                setTimeout(() => {
+                    try {
+                        const prompts = generatePrompts(spaceType, theme, content, style);
+                        renderPrompts(prompts);
+                    } catch (e) {
+                        promptsListDiv.innerHTML = `<div class="prompt-item" style="background: #f8f1e0; text-align: center; padding: 50px;"><div class="prompt-number">❌</div><div class="prompt-text" style="color: #a08d68;">生成出错</div></div>`;
+                        countDisplay.innerText = '0 / 20';
+                        console.error(e);
+                    }
+                }, 150);
+            }
+
+            generateBtn.addEventListener('click', handleGenerate);
+            
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    handleGenerate();
+                }, 200);
+            });
+        })();
+    </script>
+</body>
+</html>
